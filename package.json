@@ -1,0 +1,10 @@
+{
+  "name": "color-tendency-lab",
+  "version": "0.4.2",
+  "description": "Local browser-based image color tendency analyzer (MVP, v0.4.0 Groups, v0.4.2 Stable Groups)",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}

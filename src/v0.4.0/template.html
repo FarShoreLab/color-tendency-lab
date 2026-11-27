@@ -1,0 +1,53 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Color Tendency Lab v0.4.0 Groups - 本地图片色彩倾向分析</title>
+  <style>
+{{STYLE}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="toolbar">
+    <div class="brand"><div class="logo"></div><div><h1>Color Tendency Lab <span class="badge">v0.4.0 Groups</span></h1><p>多图合并 · 多组对比 · 多背景色剔除</p></div></div>
+    <button class="btn primary" id="importBtn">导入到当前组</button>
+    <button class="btn" id="newGroupBtn">+ 新建组</button>
+    <select class="select" id="mergeWeight"><option value="pixelWeighted">按像素合并</option><option value="imageEqual">按图片等权</option></select>
+    <div class="seg" id="sampleMode"><button data-mode="fast">快速</button><button data-mode="balanced" class="active">平衡</button><button data-mode="fine">精细</button></div>
+    <div class="seg" id="spaceTabs"><button data-space="oklch" class="active">OKLCH</button><button data-space="rgb">RGB</button><button data-space="hsv">HSV</button><button data-space="hsl">HSL</button></div>
+    <div class="spacer"></div>
+    <button class="btn" id="copyReportBtn">复制结论</button>
+    <button class="btn" id="resetViewBtn">重置视角</button>
+  </header>
+  <main class="layout">
+    <aside class="panel scroll">
+      <section class="card"><h2>导入与分组</h2><label class="drop" id="drop"><input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" multiple><div><b>拖拽图片到当前组</b><p class="sub tiny">支持多图合并，所有分析本地完成</p></div></label></section>
+      <section class="card"><h2>分组列表</h2><div id="groupList" class="palette"></div></section>
+      <section class="card"><h2>背景剔除</h2><div class="kv"><span>启用剔除</span><input id="bgEnabled" type="checkbox"><span>仅边缘连通</span><input id="bgEdgeOnly" type="checkbox" checked></div><div id="rules"></div><div style="display:flex;gap:8px;margin-top:10px"><button class="mini" id="addWhiteRule">+ 白色</button><button class="mini" id="addBlackRule">+ 黑色</button><button class="mini" id="cornerRule">四角提取</button></div></section>
+      <section class="card"><h2>分析参数</h2><div class="kv"><span>点云密度</span><span id="densityText">3200</span><span>聚合粒度</span><span id="binText">10</span></div><label class="setting-row"><span class="tiny sub">点云密度</span><input id="densityRange" type="range" min="800" max="9000" step="200" value="3200"></label><label class="setting-row"><span class="tiny sub">聚合粒度</span><input id="binRange" type="range" min="6" max="24" step="1" value="10"></label></section>
+      <section class="card"><h2>项目状态</h2><div class="kv" id="projectInfo"></div></section>
+      <section class="card"><div class="status"><span class="status-dot" id="statusDot"></span><span id="statusText">请导入图片开始分析</span></div><div class="attribution">FarShoreLab · GPL-3.0-or-later</div></section>
+    </aside>
+    <section class="main">
+      <div class="tabs" id="viewTabs"><button data-view="cloud" class="active">合并云图</button><button data-view="compare">分组对比</button><button data-view="plot2d">SV / LC</button></div>
+      <div class="viz"><div class="viz-head"><h2 id="cloudTitle">OKLCH 合并色彩空间云图</h2><div class="viz-ctrl"><button class="mini" id="toggleGrid">网格：开</button><button class="mini" id="toggleProj">投影：透视</button></div></div><div class="canvas-wrap"><canvas id="cloudCanvas"></canvas><canvas id="gizmoCanvas" class="gizmo"></canvas><div class="empty" id="cloudEmpty"><div><b>导入图片生成云图</b><br><span>当前组或所有可见组会在这里显示</span></div></div></div></div>
+      <div class="viz"><div class="viz-head"><h2 id="plotTitle">HSV Saturation / Value 分布</h2><div class="viz-ctrl"><button class="mini" id="plotSwitch">坐标：SV</button><button class="mini" id="heatSwitch">模式：散点</button></div></div><div class="canvas-wrap"><canvas id="plotCanvas"></canvas><div class="empty" id="plotEmpty">二维分布会在导入后显示</div></div></div>
+    </section>
+    <aside class="panel scroll">
+      <section class="card"><div class="summary-title muted tiny">综合色彩倾向</div><div class="summary-main" id="summaryMain">等待分析</div><p class="summary-copy" id="summaryCopy">导入图片后会生成当前组或多组对比结论。</p></section>
+      <section class="card"><h2>主色卡</h2><div class="palette" id="palette"></div></section>
+      <section class="card"><h2>指标评分</h2><div id="metricBars"></div></section>
+      <section class="card"><h2>多组对比</h2><div id="comparePanel" class="sub tiny">至少创建并导入两个组后显示对比。</div></section>
+      <section class="card"><h2>风格标签</h2><div class="tags" id="tags"><span class="tag">等待图片</span></div></section>
+    </aside>
+  </main>
+</div>
+<div class="tooltip" id="tooltip"></div><canvas id="workCanvas" style="display:none"></canvas>
+<script>
+{{SCRIPT}}
+</script>
+</body>
+</html>
